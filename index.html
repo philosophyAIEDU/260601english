@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="ko" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 토익 마스터 - 자기주도 토익 학습 지원</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Custom Tailwind Configurations -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f3ff',
+              100: '#e1e7ff',
+              200: '#c5cfff',
+              300: '#9faeff',
+              400: '#7084ff',
+              500: '#6366f1', // Indigo
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+              950: '#1e1b4b',
+            },
+            accent: {
+              50: '#fff1f2',
+              500: '#f43f5e', // Rose
+              600: '#e11d48',
+            },
+            navy: {
+              900: '#0f172a', // Deep slate
+              950: '#070a13',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif'],
+          },
+          boxShadow: {
+            'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+            'premium': '0 20px 40px -15px rgba(0, 0, 0, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS for Animations and Custom Styles -->
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-heading {
+      font-family: 'Outfit', sans-serif;
+    }
+    /* Smooth Transitions */
+    .tab-transition {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    /* Hide scrollbar for IE, Edge and Firefox */
+    .no-scrollbar {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+    }
+    /* Sleek Custom Scrollbar */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Keyframe Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .animate-fade-in-up {
+      animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s ease-in-out forwards;
+    }
+    .animate-pulse-soft {
+      animation: pulseSoft 2s infinite ease-in-out;
+    }
+    /* Floating Grid Background */
+    .grid-bg {
+      background-image: radial-gradient(#e2e8f0 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="h-full bg-slate-50 text-slate-800 flex flex-col antialiased selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="fixed top-6 right-6 z-50 flex flex-col gap-3 max-w-sm pointer-events-none"></div>
+
+  <!-- Main App Wrapper -->
+  <div class="min-h-screen flex flex-col">
+    
+    <!-- Premium Header -->
+    <header class="bg-navy-900 border-b border-slate-800 text-white sticky top-0 z-30 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+        <!-- Logo and App Title -->
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 to-indigo-400 flex items-center justify-center shadow-lg shadow-brand-500/20 transform hover:scale-105 transition-transform duration-300">
+            <!-- Graduation Cap + Sparkles SVG -->
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold font-heading tracking-tight flex items-center gap-2">
+              AI <span class="bg-gradient-to-r from-brand-400 to-indigo-300 bg-clip-text text-transparent">TOEIC Master</span>
+            </h1>
+            <p class="text-xs text-slate-400 hidden sm:block">AI 기반 자기주도형 토익 학습 플랫폼</p>
+          </div>
+        </div>
+
+        <!-- Status indicators & API Key Config Button -->
+        <div class="flex items-center space-x-4">
+          <!-- Status Pill -->
+          <div id="api-status-pill" class="flex items-center space-x-2 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors duration-300">
+            <!-- Pulsing Status Dot -->
+            <span class="relative flex h-2 w-2">
+              <span id="status-dot-pulse" class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"></span>
+              <span id="status-dot" class="relative inline-flex rounded-full h-2 w-2"></span>
+            </span>
+            <span id="status-text">연결 확인 중...</span>
+          </div>
+
+          <!-- Settings Button -->
+          <button onclick="toggleSettingsModal(true)" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-500 hover:rotate-45 group shadow-sm" title="API 설정">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tab Navigation & Layout Container -->
+    <main class="flex-grow flex flex-col">
+      <!-- Tabs Bar -->
+      <div class="bg-white border-b border-slate-200 sticky top-[73px] z-20 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4">
+          <nav class="flex space-x-8" aria-label="Tabs">
+            <!-- Tab 1: AI Teacher -->
+            <button onclick="switchTab('ai-teacher')" id="tab-btn-ai-teacher" class="tab-btn py-4 px-1 border-b-2 font-medium text-sm flex items-center gap-2 tab-transition focus:outline-none">
+              <span class="text-lg">🤖</span>
+              <span>AI 선생님</span>
+            </button>
+
+            <!-- Tab 2: Image Explainer -->
+            <button onclick="switchTab('image-explainer')" id="tab-btn-image-explainer" class="tab-btn py-4 px-1 border-b-2 font-medium text-sm flex items-center gap-2 tab-transition focus:outline-none">
+              <span class="text-lg">🖼️</span>
+              <span>이미지 설명</span>
+            </button>
+
+            <!-- Tab 3: My Notes -->
+            <button onclick="switchTab('my-notes')" id="tab-btn-my-notes" class="tab-btn py-4 px-1 border-b-2 font-medium text-sm flex items-center gap-2 tab-transition focus:outline-none relative">
+              <span class="text-lg">📝</span>
+              <span>마이 오답노트</span>
+              <span id="notes-badge" class="absolute -top-1.5 -right-3 px-1.5 py-0.5 text-[10px] font-bold bg-accent-500 text-white rounded-full hidden">0</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Content Area -->
+      <div class="flex-grow max-w-5xl w-full mx-auto p-4 sm:p-6 flex flex-col grid-bg">
+        
+        <!-- API Key Warning Alert (Shown if API Key is empty) -->
+        <div id="api-key-warning" class="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 animate-fade-in hidden">
+          <div class="flex items-center space-x-3 text-amber-800">
+            <div class="p-2 bg-amber-100 rounded-lg shrink-0">
+              <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm">Google AI Studio API 키를 등록해주세요!</h4>
+              <p class="text-xs text-amber-700 mt-0.5">AI 선생님과 이미지 설명 기능을 사용하기 위해 본인의 API 키가 필요합니다. 설정은 브라우저에 안전하게 저장됩니다.</p>
+            </div>
+          </div>
+          <button onclick="toggleSettingsModal(true)" class="w-full sm:w-auto px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-xl shadow-md shadow-amber-600/10 hover:shadow-lg transition-all duration-200 shrink-0">
+            API 키 등록하러 가기
+          </button>
+        </div>
+
+        <!-- ==================== TAB 1: AI TEACHER ==================== -->
+        <div id="tab-content-ai-teacher" class="tab-panel flex-grow flex flex-col max-w-4xl mx-auto w-full animate-fade-in-up">
+          <div class="bg-white rounded-3xl shadow-premium border border-slate-100 flex flex-col overflow-hidden h-[calc(100vh-270px)] min-h-[450px]">
+            <!-- Chat Box Header -->
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center font-bold text-lg">👨‍🏫</div>
+                <div>
+                  <h3 class="font-bold text-slate-800 text-sm">토익 AI 코치 - 에이든</h3>
+                  <p class="text-xs text-emerald-500 font-medium flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> 실시간 답변 준비됨
+                  </p>
+                </div>
+              </div>
+              <button onclick="clearChat()" class="p-2 text-slate-400 hover:text-rose-500 rounded-lg hover:bg-slate-100 transition-colors duration-200" title="대화 초기화">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Chat Message List Area -->
+            <div id="chat-messages" class="flex-grow overflow-y-auto p-6 space-y-6 custom-scrollbar scroll-smooth">
+              
+              <!-- Empty State Welcome Panel -->
+              <div id="chat-empty-state" class="py-6 flex flex-col items-center justify-center text-center space-y-6 h-full">
+                <div class="w-16 h-16 rounded-2xl bg-brand-50 flex items-center justify-center text-3xl animate-bounce">
+                  ✨
+                </div>
+                <div class="max-w-md">
+                  <h4 class="font-bold text-slate-800 font-heading text-lg">무엇이든 물어보세요!</h4>
+                  <p class="text-sm text-slate-500 mt-2 leading-relaxed">토익 문법, 파트별 꿀팁, 단어 차이 등 토익 공부 중 막히는 부분을 질문하면 AI 에이든이 상세하게 가이드해 줍니다.</p>
+                </div>
+                
+                <!-- Quick Recommendation Buttons -->
+                <div class="w-full max-w-lg">
+                  <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">추천 학습 키워드</p>
+                  <div class="flex flex-wrap justify-center gap-2">
+                    <button onclick="sendQuickPrompt('토익 800점을 위한 파트 5 공부법과 필수 출제 유형을 요약해줘.')" class="px-4 py-2.5 bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 rounded-2xl text-xs font-medium text-slate-600 hover:text-brand-600 transition-all duration-200 hover:scale-[1.02]">
+                      💡 800점대 파트 5 공부법
+                    </button>
+                    <button onclick="sendQuickPrompt('관계대명사와 관계부사의 핵심적인 차이점을 예문과 함께 토익 문제 유형으로 설명해줘.')" class="px-4 py-2.5 bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 rounded-2xl text-xs font-medium text-slate-600 hover:text-brand-600 transition-all duration-200 hover:scale-[1.02]">
+                      📝 관계대명사 vs 관계부사
+                    </button>
+                    <button onclick="sendQuickPrompt('토익에 단골 출제되는 분사구문(현재분사 vs 과거분사) 고르기 비법을 아주 명쾌하게 정리해줘.')" class="px-4 py-2.5 bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 rounded-2xl text-xs font-medium text-slate-600 hover:text-brand-600 transition-all duration-200 hover:scale-[1.02]">
+                      🔥 현재분사 vs 과거분사
+                    </button>
+                    <button onclick="sendQuickPrompt('토익 리스닝 파트 2에서 오답률이 높은 우회적 답변 패턴을 최신 경향에 맞춰 알려줘.')" class="px-4 py-2.5 bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 rounded-2xl text-xs font-medium text-slate-600 hover:text-brand-600 transition-all duration-200 hover:scale-[1.02]">
+                      🎧 파트 2 우회적 답변 유형
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Chat Loading Skeleton UI -->
+            <div id="chat-loading" class="px-6 py-4 bg-slate-50 border-t border-slate-100 hidden">
+              <div class="flex space-x-3">
+                <div class="w-8 h-8 rounded-full bg-slate-200 animate-pulse flex-shrink-0"></div>
+                <div class="space-y-2 flex-grow">
+                  <div class="h-4 bg-slate-200 rounded animate-pulse w-1/4"></div>
+                  <div class="h-4 bg-slate-200 rounded animate-pulse w-3/4"></div>
+                  <div class="h-4 bg-slate-200 rounded animate-pulse w-1/2"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="p-4 border-t border-slate-100 bg-white">
+              <form id="chat-form" onsubmit="handleChatSubmit(event)" class="flex items-center gap-2">
+                <input type="text" id="chat-input" placeholder="토익 관련 질문을 입력하세요... (예: 전치사 vs 접속사 차이)" class="flex-grow px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all duration-200" required>
+                <button type="submit" id="chat-send-btn" class="px-5 py-3 bg-brand-600 hover:bg-brand-700 text-white rounded-2xl font-semibold text-sm transition-all duration-200 hover:scale-[1.03] shadow-md shadow-brand-500/10 flex items-center gap-1.5 shrink-0">
+                  <span>보내기</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ==================== TAB 2: IMAGE EXPLAINER ==================== -->
+        <div id="tab-content-image-explainer" class="tab-panel flex-grow flex flex-col max-w-4xl mx-auto w-full animate-fade-in-up hidden">
+          
+          <!-- Search Header Panel -->
+          <div class="bg-white rounded-3xl shadow-premium border border-slate-100 p-6 sm:p-8 mb-6">
+            <div class="max-w-xl mx-auto text-center space-y-3 mb-6">
+              <h3 class="text-xl font-bold font-heading text-slate-800">단어 시각화 연상 카드 생성</h3>
+              <p class="text-sm text-slate-500 leading-relaxed">단어의 뜻, 품사, 예문 및 한글 해석과 함께 해당 단어의 개념을 직관적으로 연상시키는 이미지를 카드로 자동 렌더링해 줍니다. 어휘 암기 극대화에 활용하세요!</p>
+            </div>
+            
+            <form onsubmit="handleImageSearch(event)" class="max-w-2xl mx-auto flex flex-col sm:flex-row gap-2">
+              <div class="relative flex-grow">
+                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400 pointer-events-none">🔍</span>
+                <input type="text" id="image-search-input" placeholder="학습할 토익 단어 또는 문장을 입력하세요... (예: mandate, access, comply)" class="w-full pl-10 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all duration-200" required>
+              </div>
+              <button type="submit" id="image-search-btn" class="w-full sm:w-auto px-6 py-3.5 bg-brand-600 hover:bg-brand-700 text-white rounded-2xl font-bold text-sm transition-all duration-200 hover:scale-[1.03] shadow-md shadow-brand-500/10 flex items-center justify-center gap-2">
+                <span>이미지로 보기</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </button>
+            </form>
+
+            <!-- Popular TOEIC Vocabs Tags -->
+            <div class="max-w-2xl mx-auto mt-4 flex flex-wrap justify-center items-center gap-2">
+              <span class="text-xs font-bold text-slate-400">인기 어휘 추천:</span>
+              <button type="button" onclick="quickImageSearch('precaution')" class="px-3 py-1 bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-600 border border-slate-200 rounded-full text-xs font-medium transition-all duration-200">precaution</button>
+              <button type="button" onclick="quickImageSearch('delegate')" class="px-3 py-1 bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-600 border border-slate-200 rounded-full text-xs font-medium transition-all duration-200">delegate</button>
+              <button type="button" onclick="quickImageSearch('mandate')" class="px-3 py-1 bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-600 border border-slate-200 rounded-full text-xs font-medium transition-all duration-200">mandate</button>
+              <button type="button" onclick="quickImageSearch('access')" class="px-3 py-1 bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-600 border border-slate-200 rounded-full text-xs font-medium transition-all duration-200">access</button>
+            </div>
+          </div>
+
+          <!-- Result Area -->
+          <div id="image-explainer-result" class="min-h-[200px] flex items-center justify-center">
+            <!-- Empty state -->
+            <div id="image-empty-state" class="py-12 text-center">
+              <div class="text-5xl mb-4">💡</div>
+              <p class="text-slate-400 text-sm font-medium">단어를 입력하면 여기에 직관적인 카드형 설명이 나타납니다.</p>
+            </div>
+
+            <!-- Loader Skeleton -->
+            <div id="image-loader" class="w-full max-w-3xl bg-white border border-slate-100 rounded-3xl overflow-hidden shadow-premium p-6 flex flex-col md:flex-row gap-6 animate-pulse hidden">
+              <div class="w-full md:w-2/5 aspect-[4/3] md:aspect-square bg-slate-200 rounded-2xl"></div>
+              <div class="flex-grow space-y-4 py-2">
+                <div class="h-6 bg-slate-200 rounded w-1/3"></div>
+                <div class="h-4 bg-slate-200 rounded w-1/4"></div>
+                <div class="h-4 bg-slate-200 rounded w-3/4"></div>
+                <div class="h-12 bg-slate-200 rounded w-full"></div>
+                <div class="h-10 bg-slate-200 rounded w-full mt-4"></div>
+              </div>
+            </div>
+
+            <!-- Rendered Concept Card (Template Filled dynamically by JS) -->
+            <div id="image-card-container" class="w-full max-w-3xl animate-fade-in-up hidden">
+              <!-- Dynamically rendered card will be injected here -->
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ==================== TAB 3: MY NOTES ==================== -->
+        <div id="tab-content-my-notes" class="tab-panel flex-grow flex flex-col max-w-5xl mx-auto w-full animate-fade-in-up hidden">
+          
+          <!-- Notes Tool Bar -->
+          <div class="bg-white rounded-3xl shadow-premium border border-slate-100 p-6 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <!-- Left: Filter Buttons -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="setNotesFilter('all')" id="filter-btn-all" class="notes-filter-btn px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition-all duration-200">
+                전체
+              </button>
+              <button onclick="setNotesFilter('Vocabulary')" id="filter-btn-Vocabulary" class="notes-filter-btn px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition-all duration-200">
+                📚 어휘
+              </button>
+              <button onclick="setNotesFilter('Grammar')" id="filter-btn-Grammar" class="notes-filter-btn px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition-all duration-200">
+                📐 문법
+              </button>
+              <button onclick="setNotesFilter('Question')" id="filter-btn-Question" class="notes-filter-btn px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition-all duration-200">
+                📝 연습문제
+              </button>
+            </div>
+
+            <!-- Right: Search Input & Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-2 md:max-w-md w-full shrink-0">
+              <div class="relative flex-grow">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">🔍</span>
+                <input type="text" id="notes-search-input" oninput="handleNotesSearch(event)" placeholder="저장된 개념 검색..." class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all duration-200">
+              </div>
+              <button onclick="clearAllNotes()" class="px-4 py-2.5 bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-slate-200 hover:border-rose-200 text-xs font-bold rounded-xl transition-all duration-200 shrink-0 flex items-center justify-center gap-1.5">
+                <span>모두 삭제</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Notes Grid List Area -->
+          <div id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 min-h-[300px]">
+            <!-- Injected by JavaScript dynamically -->
+          </div>
+
+          <!-- Empty Notes State -->
+          <div id="notes-empty-state" class="hidden flex-col items-center justify-center py-20 bg-white rounded-3xl border border-slate-100 shadow-premium text-center">
+            <div class="text-5xl mb-4">📓</div>
+            <h4 class="font-bold text-slate-700 font-heading">저장된 오답노트가 없습니다</h4>
+            <p class="text-xs text-slate-400 mt-2 max-w-sm px-4">AI 선생님과의 대화 중 기억하고 싶은 내용이나 시각화된 단어 카드의 '오답노트에 저장' 버튼을 누르면 이곳에 안전하게 누적됩니다.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 text-slate-500 border-t border-slate-800 py-6 text-center text-xs">
+      <div class="max-w-7xl mx-auto px-4 space-y-2">
+        <p class="text-slate-400">© 2026 AI TOEIC Master. All Rights Reserved.</p>
+        <p class="text-[10px] text-slate-500">본 웹서비스의 예시 데이터는 ETS 저작권을 존중하여 전면 자체 제작된 고품질 토익 맞춤형 연습용 콘텐츠만을 제공합니다.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== CONFIG / SETTINGS MODAL ==================== -->
+  <div id="settings-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-md bg-navy-950/40 hidden" aria-modal="true" role="dialog">
+    <div class="bg-white rounded-3xl w-full max-w-md overflow-hidden shadow-2xl border border-slate-100 transform scale-95 opacity-0 transition-all duration-300 animate-fade-in-up">
+      <!-- Modal Header -->
+      <div class="px-6 py-5 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <span class="text-xl">⚙️</span>
+          <h3 class="font-bold text-slate-800 font-heading">API Key 및 학습 환경 설정</h3>
+        </div>
+        <button onclick="toggleSettingsModal(false)" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-400 hover:text-slate-600 transition-colors duration-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-6">
+        <!-- API Guide Alert -->
+        <div class="p-3.5 bg-brand-50 border border-brand-100 rounded-2xl flex gap-3 text-brand-800 text-xs">
+          <span class="text-lg">ℹ️</span>
+          <div class="leading-relaxed">
+            API 키가 없는 경우 <a href="https://aistudio.google.com/" target="_blank" class="font-bold text-brand-700 underline hover:text-brand-800 transition-colors duration-150">Google AI Studio</a>에서 로그인 후 무료로 즉시 발급받으실 수 있습니다.
+          </div>
+        </div>
+
+        <!-- API Key Input Field -->
+        <div class="space-y-2">
+          <label for="modal-api-key" class="block text-xs font-bold text-slate-500 uppercase tracking-wide">Google AI Studio API Key</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">🔑</span>
+            <input type="password" id="modal-api-key" placeholder="AI Studio에서 발급받은 API 키를 입력하세요" class="w-full pl-9 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all duration-200">
+            <!-- Show/Hide Button -->
+            <button type="button" onclick="toggleApiKeyVisibility()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 transition-colors duration-200">
+              <!-- Eye open/closed SVG -->
+              <svg id="eye-icon-show" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <svg id="eye-icon-hide" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+        <button onclick="toggleSettingsModal(false)" class="px-4 py-2.5 text-xs font-semibold text-slate-500 hover:text-slate-800 rounded-xl hover:bg-slate-200 transition-all duration-200">
+          닫기
+        </button>
+        <button onclick="saveApiKey()" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-md shadow-brand-500/10 hover:shadow-lg transition-all duration-200">
+          저장하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript App Logic -->
+  <script>
+    // ==================== 1. CONSTANTS & DATA MODEL ====================
+    
+    // Fallback beautiful high-res Unsplash photo presets mapped to TOEIC keywords
+    const PRESET_IMAGES = {
+      mandatory: 'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=600&q=80',
+      precaution: 'https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&w=600&q=80',
+      delegate: 'https://images.unsplash.com/photo-1521737711867-e3b90473bd58?auto=format&fit=crop&w=600&q=80',
+      meeting: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80',
+      document: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=600&q=80',
+      printing: 'https://images.unsplash.com/photo-1562564055-71e051d33c19?auto=format&fit=crop&w=600&q=80',
+      business: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80',
+      office: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80',
+      travel: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=600&q=80',
+      shipping: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80',
+      agreement: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80',
+      schedule: 'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=600&q=80',
+      default: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80'
+    };
+
+    // Realistic, high-quality, copyright-safe TOEIC dummy questions/words
+    const DUMMY_NOTES = [
+      {
+        id: 'dummy-1',
+        type: 'Vocabulary',
+        title: 'mandatory',
+        subtitle: 'adjective',
+        meaning: '의무적인, 필수의',
+        explanation: 'TOEIC에 매우 자주 등장하는 단어로, compulsory, required와 동의어입니다. 주로 "It is mandatory that S + (should) V" 또는 "mandatory for..." 구조로 많이 쓰입니다.',
+        exampleEn: 'Attendance is mandatory for all new employees during the orientation session.',
+        exampleKo: '신입 사원 오리엔테이션 기간 동안 모든 신입 사원의 참석은 의무적입니다.',
+        imageKeyword: 'meeting',
+        timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24 * 3).toLocaleString('ko-KR') // 3 days ago
+      },
+      {
+        id: 'dummy-2',
+        type: 'Grammar',
+        title: '주어-동사 수 일치 (Subject-Verb Agreement)',
+        subtitle: '핵심 문법 공식',
+        meaning: '단수 주어에는 단수 동사, 복수 주어에는 복수 동사를 쓴다.',
+        explanation: '토익 파트 5의 단골 문제! 주어와 동사 사이에 수식어구(전치사구, 분사구 등)가 길게 들어가 주어와 동사의 거리가 멀어질 때 혼동하기 쉽습니다. 수식어구를 괄호로 묶고 문장의 진짜 주어를 찾는 것이 핵심입니다.',
+        exampleEn: 'The detailed report on the new marketing strategies (is / are) now available in the conference room.',
+        exampleKo: '새로운 마케팅 전략에 관한 상세 보고서는 이제 회의실에서 확인할 수 있습니다. (주어가 단수 명사인 "The detailed report"이므로 단수 동사 "is"가 정답)',
+        imageKeyword: 'document',
+        timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24 * 1).toLocaleString('ko-KR') // 1 day ago
+      },
+      {
+        id: 'dummy-3',
+        type: 'Question',
+        title: 'Ms. Gable requested a _______ copy of the annual financial report.',
+        subtitle: 'Part 5 실전형 연습문제',
+        meaning: '명사 앞을 수식하는 적절한 분사의 형태 찾기',
+        explanation: '명사 "copy"를 앞에서 수식하는 형용사 역할을 할 분사가 필요한 자리입니다. 복사본은 인쇄가 "되는" 수동의 관계이므로 과거분사(p.p.)인 (B) printed가 정답입니다.\n\n선택지:\n(A) print\n(B) printed\n(C) printing\n(D) prints',
+        exampleEn: 'Ms. Gable requested a printed copy of the annual financial report before the board meeting begins.',
+        exampleKo: '게이블 씨는 이사회 회의가 시작되기 전에 연간 재무 보고서의 인쇄본을 요청했습니다.',
+        imageKeyword: 'printing',
+        timestamp: new Date().toLocaleString('ko-KR') // Just now
+      }
+    ];
+
+    // Global application state
+    const state = {
+      apiKey: localStorage.getItem('gemini_api_key') || '',
+      activeTab: 'ai-teacher',
+      chatHistory: JSON.parse(localStorage.getItem('toeic_chat_history')) || [],
+      savedNotes: JSON.parse(localStorage.getItem('toeic_saved_notes')) || [],
+      aiLoading: false,
+      imageLoading: false,
+      searchKeyword: '',
+      imageResult: null,
+      notesFilter: 'all',
+      notesSearchQuery: ''
+    };
+
+    // ==================== 2. INITIALIZATION ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      // Seed dummy notes if no notes are saved (first visit)
+      if (state.savedNotes.length === 0) {
+        state.savedNotes = [...DUMMY_NOTES];
+        localStorage.setItem('toeic_saved_notes', JSON.stringify(state.savedNotes));
+      }
+      
+      // Update UI components from state
+      updateApiStatusUI();
+      switchTab(state.activeTab);
+      renderNotesGrid();
+      
+      // Pre-load active chat history
+      if (state.chatHistory.length > 0) {
+        renderChatHistory();
+      }
+
+      // Add simple listener for settings modal background closing
+      document.getElementById('settings-modal').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('settings-modal')) {
+          toggleSettingsModal(false);
+        }
+      });
+    });
+
+    // ==================== 3. GENERAL UI UTILITIES ====================
+    
+    // Switch tabs dynamically
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      
+      // Update Tab Button styles
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('border-brand-600', 'text-brand-600', 'border-transparent', 'text-slate-500', 'hover:text-slate-700', 'hover:border-slate-300');
+      });
+
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      if (activeBtn) {
+        activeBtn.classList.add('border-brand-600', 'text-brand-600');
+      }
+
+      // Hide all panels, show the active one
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      const activePanel = document.getElementById(`tab-content-${tabName}`);
+      if (activePanel) {
+        activePanel.classList.remove('hidden');
+      }
+
+      // Trigger action updates for specific tabs
+      if (tabName === 'my-notes') {
+        renderNotesGrid();
+      }
+    }
+
+    // Toggle Config Settings Modal
+    function toggleSettingsModal(isOpen) {
+      const modal = document.getElementById('settings-modal');
+      const input = document.getElementById('modal-api-key');
+      
+      if (isOpen) {
+        input.value = state.apiKey;
+        modal.classList.remove('hidden');
+        setTimeout(() => {
+          modal.children[0].classList.remove('scale-95', 'opacity-0');
+        }, 50);
+      } else {
+        modal.children[0].classList.add('scale-95', 'opacity-0');
+        setTimeout(() => {
+          modal.classList.add('hidden');
+        }, 200);
+      }
+    }
+
+    // Toggle API Key text visibility in modal
+    function toggleApiKeyVisibility() {
+      const input = document.getElementById('modal-api-key');
+      const showIcon = document.getElementById('eye-icon-show');
+      const hideIcon = document.getElementById('eye-icon-hide');
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        showIcon.classList.remove('hidden');
+        hideIcon.classList.add('hidden');
+      } else {
+        input.type = 'password';
+        showIcon.classList.add('hidden');
+        hideIcon.classList.remove('hidden');
+      }
+    }
+
+    // Save configuration API Key
+    function saveApiKey() {
+      const inputKey = document.getElementById('modal-api-key').value.trim();
+      state.apiKey = inputKey;
+      localStorage.setItem('gemini_api_key', inputKey);
+      
+      updateApiStatusUI();
+      toggleSettingsModal(false);
+      
+      if (inputKey) {
+        showToast('🔑 API 키가 안전하게 저장되었습니다!', 'success');
+      } else {
+        showToast('⚠️ API 키가 삭제되었습니다.', 'warning');
+      }
+    }
+
+    // Update Top Right Status Pill and warnings
+    function updateApiStatusUI() {
+      const pill = document.getElementById('api-status-pill');
+      const dot = document.getElementById('status-dot');
+      const dotPulse = document.getElementById('status-dot-pulse');
+      const text = document.getElementById('status-text');
+      const warningBanner = document.getElementById('api-key-warning');
+      
+      if (state.apiKey) {
+        // Connected
+        pill.className = "flex items-center space-x-2 px-3 py-1.5 rounded-full text-xs font-medium border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 transition-colors duration-300 animate-fade-in";
+        dot.className = "relative inline-flex rounded-full h-2 w-2 bg-emerald-500";
+        dotPulse.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75";
+        text.innerText = "AI 엔진 준비 완료";
+        warningBanner.classList.add('hidden');
+      } else {
+        // Disconnected
+        pill.className = "flex items-center space-x-2 px-3 py-1.5 rounded-full text-xs font-medium border border-amber-500/20 bg-amber-500/10 text-amber-600 transition-colors duration-300 animate-pulse-soft";
+        dot.className = "relative inline-flex rounded-full h-2 w-2 bg-amber-500";
+        dotPulse.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75";
+        text.innerText = "API 키 필요";
+        warningBanner.classList.remove('hidden');
+      }
+
+      // Update Notes count badge
+      const notesBadge = document.getElementById('notes-badge');
+      if (state.savedNotes.length > 0) {
+        notesBadge.innerText = state.savedNotes.length;
+        notesBadge.classList.remove('hidden');
+      } else {
+        notesBadge.classList.add('hidden');
+      }
+    }
+
+    // Premium Toast Notification
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      let colors = 'bg-white text-slate-800 border-slate-100 shadow-premium';
+      let icon = 'ℹ️';
+      
+      if (type === 'success') {
+        colors = 'bg-emerald-50 text-emerald-900 border-emerald-100 shadow-lg shadow-emerald-500/5';
+        icon = '✅';
+      } else if (type === 'error') {
+        colors = 'bg-rose-50 text-rose-900 border-rose-100 shadow-lg shadow-rose-500/5';
+        icon = '❌';
+      } else if (type === 'warning') {
+        colors = 'bg-amber-50 text-amber-900 border-amber-100 shadow-lg shadow-amber-500/5';
+        icon = '⚠️';
+      }
+      
+      toast.className = `flex items-center gap-3 px-4 py-3.5 border rounded-2xl text-xs font-semibold ${colors} transform translate-y-4 opacity-0 transition-all duration-300 max-w-sm pointer-events-auto shadow-md`;
+      toast.innerHTML = `
+        <span class="text-base shrink-0">${icon}</span>
+        <span class="flex-grow">${message}</span>
+        <button class="text-slate-400 hover:text-slate-600 transition-colors ml-2" onclick="this.parentElement.remove()">✕</button>
+      `;
+      
+      container.appendChild(toast);
+      
+      // Animate entry
+      setTimeout(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      }, 50);
+      
+      // Self-destruct after 4.5 seconds
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'scale-95');
+        setTimeout(() => {
+          toast.remove();
+        }, 300);
+      }, 4500);
+    }
+
+    // ==================== 4. GEMINI API CLIENT ====================
+    
+    // Core Fetch query to gemini-3.1-flash-lite
+    async function callGeminiAPI(payload) {
+      if (!state.apiKey) {
+        toggleSettingsModal(true);
+        throw new Error("Gemini API Key가 등록되지 않았습니다.");
+      }
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=${state.apiKey}`;
+      
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          const errData = await response.json().catch(() => ({}));
+          throw new Error(errData?.error?.message || `API 요청에 실패하였습니다 (Status: ${response.status})`);
+        }
+
+        const data = await response.json();
+        const responseText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        
+        if (!responseText) {
+          throw new Error("결과를 찾지 못했습니다. 올바른 입력을 시도해 주세요.");
+        }
+        
+        return responseText;
+      } catch (error) {
+        console.error("Gemini API Error:", error);
+        throw error;
+      }
+    }
+
+    // ==================== 5. FEATURE 1: AI TEACHER (CHAT) ====================
+    
+    // Render the chat list correctly based on state.chatHistory
+    function renderChatHistory() {
+      const messagesContainer = document.getElementById('chat-messages');
+      
+      // Clear welcome state if history exists
+      if (state.chatHistory.length > 0) {
+        const emptyState = document.getElementById('chat-empty-state');
+        if (emptyState) emptyState.remove();
+        
+        // Remove existing rendering to prevent duplication
+        messagesContainer.innerHTML = '';
+        
+        state.chatHistory.forEach((msg, index) => {
+          appendMessageToUI(msg.role, msg.content, index);
+        });
+        
+        scrollToBottom();
+      }
+    }
+
+    // Append single chat bubble to UI
+    function appendMessageToUI(role, content, indexInHistory = null) {
+      const messagesContainer = document.getElementById('chat-messages');
+      const emptyState = document.getElementById('chat-empty-state');
+      if (emptyState) emptyState.remove();
+
+      const bubbleWrapper = document.createElement('div');
+      
+      if (role === 'user') {
+        bubbleWrapper.className = 'flex justify-end animate-fade-in-up';
+        bubbleWrapper.innerHTML = `
+          <div class="max-w-[80%] bg-brand-600 text-white rounded-2xl rounded-tr-none px-4 py-3 text-sm shadow-md">
+            <p class="whitespace-pre-wrap leading-relaxed">${escapeHtml(content)}</p>
+          </div>
+        `;
+      } else {
+        // AI Response
+        bubbleWrapper.className = 'flex space-x-3 items-start animate-fade-in-up';
+        
+        // Convert markdown to HTML safe container
+        const formattedHtml = formatMarkdown(content);
+        
+        // Determine unique index for storage identification
+        const historyId = indexInHistory !== null ? indexInHistory : state.chatHistory.length - 1;
+        
+        bubbleWrapper.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-sm shrink-0">👨‍🏫</div>
+          <div class="max-w-[85%] bg-slate-50 border border-slate-100 rounded-2xl rounded-tl-none px-5 py-4 text-sm shadow-sm space-y-4">
+            <div class="prose max-w-none text-slate-800 leading-relaxed space-y-2">
+              ${formattedHtml}
+            </div>
+            <div class="flex items-center justify-between border-t border-slate-200/60 pt-3 mt-3">
+              <span class="text-[10px] text-slate-400 font-medium">에이든 토익 코치</span>
+              <button onclick="saveChatToNotes(${historyId})" class="flex items-center gap-1 px-3 py-1 bg-white hover:bg-brand-50 hover:text-brand-600 border border-slate-200 hover:border-brand-200 rounded-xl text-[11px] font-bold text-slate-600 transition-all duration-200 hover:scale-[1.02] shadow-sm">
+                <span>⭐ 오답노트에 저장</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+      
+      messagesContainer.appendChild(bubbleWrapper);
+      scrollToBottom();
+    }
+
+    // Scroll chat message window to bottom
+    function scrollToBottom() {
+      const container = document.getElementById('chat-messages');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    // Submit user chat message
+    async function handleChatSubmit(event) {
+      if (event) event.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      if (state.aiLoading) return;
+
+      // Check key presence
+      if (!state.apiKey) {
+        toggleSettingsModal(true);
+        showToast('🔑 AI 선생님을 사용하려면 API 키 등록이 필요합니다.', 'warning');
+        return;
+      }
+
+      // Add to state and render user bubble
+      state.chatHistory.push({ role: 'user', content: text });
+      appendMessageToUI('user', text);
+      input.value = '';
+
+      // Prepare UI Loader
+      setAiLoadingState(true);
+
+      try {
+        // Construct chat conversation history payload for Gemini
+        // Convert history roles to matching API roles: 'user' and 'model'
+        const apiContents = state.chatHistory.map(item => ({
+          role: item.role === 'user' ? 'user' : 'model',
+          parts: [{ text: item.content }]
+        }));
+
+        const payload = {
+          systemInstruction: {
+            parts: [{
+              text: "당신은 학생들의 자기주도 토익 학습을 가이드해주는 다정하고 전문적인 토익 스타 강사 '에이든(Aiden)'입니다. 질문에 대해 친절하게 칭찬과 응원을 아끼지 않으면서, 마크다운 양식(소제목, 구분선, 강조 문구 등)을 활용해 단계별로 명쾌하게 설명해주세요. ETS 저작권을 준중하여 기출 원문을 사용하지 않되, 필요한 경우 창의적으로 연습 문제를 구성해 설명해주세요. 한글 설명 위주여야 하며, 질문에 사용된 핵심 표현을 명확히 대괄호 또는 굵게 표시하여 정리해주면 좋습니다."
+            }]
+          },
+          contents: apiContents,
+          generationConfig: {
+            temperature: 0.6,
+            topP: 0.95
+          }
+        };
+
+        const aiResponse = await callGeminiAPI(payload);
+        
+        // Add response to state and update UI
+        state.chatHistory.push({ role: 'model', content: aiResponse });
+        localStorage.setItem('toeic_chat_history', JSON.stringify(state.chatHistory));
+        
+        appendMessageToUI('model', aiResponse);
+      } catch (err) {
+        showToast(err.message, 'error');
+        // Rollback user input to let them edit/retry
+        state.chatHistory.pop();
+        renderChatHistory();
+        input.value = text;
+      } finally {
+        setAiLoadingState(false);
+      }
+    }
+
+    // Quick Recommended Prompts
+    function sendQuickPrompt(promptText) {
+      document.getElementById('chat-input').value = promptText;
+      handleChatSubmit();
+    }
+
+    // Toggle Chat Loading visibility
+    function setAiLoadingState(isLoading) {
+      state.aiLoading = isLoading;
+      const loader = document.getElementById('chat-loading');
+      const sendBtn = document.getElementById('chat-send-btn');
+      
+      if (isLoading) {
+        loader.classList.remove('hidden');
+        sendBtn.disabled = true;
+        sendBtn.classList.add('opacity-60', 'cursor-not-allowed');
+        scrollToBottom();
+      } else {
+        loader.classList.add('hidden');
+        sendBtn.disabled = false;
+        sendBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+      }
+    }
+
+    // Clear whole chat history
+    function clearChat() {
+      if (state.chatHistory.length === 0) return;
+      
+      if (confirm('AI 선생님과의 대화 기록을 모두 지우시겠습니까?')) {
+        state.chatHistory = [];
+        localStorage.removeItem('toeic_chat_history');
+        
+        // Restore empty layout
+        const messagesContainer = document.getElementById('chat-messages');
+        messagesContainer.innerHTML = `
+          <div id="chat-empty-state" class="py-6 flex flex-col items-center justify-center text-center space-y-6 h-full">
+            <div class="w-16 h-16 rounded-2xl bg-brand-50 flex items-center justify-center text-3xl animate-bounce">
+              ✨
+            </div>
+            <div class="max-w-md">
+              <h4 class="font-bold text-slate-800 font-heading text-lg">무엇이든 물어보세요!</h4>
+              <p class="text-sm text-slate-500 mt-2 leading-relaxed">토익 문법, 파트별 꿀팁, 단어 차이 등 토익 공부 중 막히는 부분을 질문하면 AI 에이든이 상세하게 가이드해 줍니다.</p>
+            </div>
+            <div class="w-full max-w-lg">
+              <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">추천 학습 키워드</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="sendQuickPrompt('토익 800점을 위한 파트 5 공부법과 필수 출제 유형을 요약해줘.')" class="px-4 py-2.5 bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 rounded-2xl text-xs font-medium text-slate-600 hover:text-brand-600 transition-all duration-200 hover:scale-[1.02]">
+                  💡 800점대 파트 5 공부법
+                </button>
+                <button onclick="sendQuickPrompt('관계대명사와 관계부사의 핵심적인 차이점을 예문과 함께 토익 문제 유형으로 설명해줘.')" class="px-4 py-2.5 bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 rounded-2xl text-xs font-medium text-slate-600 hover:text-brand-600 transition-all duration-200 hover:scale-[1.02]">
+                  📝 관계대명사 vs 관계부사
+                </button>
+                <button onclick="sendQuickPrompt('토익에 단골 출제되는 분사구문(현재분사 vs 과거분사) 고르기 비법을 아주 명쾌하게 정리해줘.')" class="px-4 py-2.5 bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 rounded-2xl text-xs font-medium text-slate-600 hover:text-brand-600 transition-all duration-200 hover:scale-[1.02]">
+                  🔥 현재분사 vs 과거분사
+                </button>
+                <button onclick="sendQuickPrompt('토익 리스닝 파트 2에서 오답률이 높은 우회적 답변 패턴을 최신 경향에 맞춰 알려줘.')" class="px-4 py-2.5 bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 rounded-2xl text-xs font-medium text-slate-600 hover:text-brand-600 transition-all duration-200 hover:scale-[1.02]">
+                  🎧 파트 2 우회적 답변 유형
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        
+        showToast('🗑️ 대화 기록이 초기화되었습니다.', 'warning');
+      }
+    }
+
+    // Save full Chat Answer into My Notes
+    function saveChatToNotes(historyIndex) {
+      if (historyIndex === null || historyIndex >= state.chatHistory.length) return;
+      
+      const aiResponse = state.chatHistory[historyIndex];
+      const userPrompt = state.chatHistory[historyIndex - 1]; // Preceding user query
+      
+      if (!aiResponse || aiResponse.role !== 'model') {
+        showToast('저장할 답변을 찾지 못했습니다.', 'error');
+        return;
+      }
+      
+      const title = userPrompt ? userPrompt.content : 'AI 에이든의 토익 학습 코칭';
+      
+      // Determine note type (Vocabulary, Grammar, or generic Question/Answer)
+      let detectedType = 'Grammar';
+      const cleanTitle = title.toLowerCase();
+      if (cleanTitle.includes('단어') || cleanTitle.includes('어휘') || cleanTitle.includes('뜻') || cleanTitle.length < 10) {
+        detectedType = 'Vocabulary';
+      } else if (cleanTitle.includes('문제') || cleanTitle.includes('파트') || cleanTitle.includes('풀이')) {
+        detectedType = 'Question';
+      }
+
+      // Check duplicates
+      const isDuplicate = state.savedNotes.some(note => note.title === title && note.meaning === 'AI 답변 보관');
+      if (isDuplicate) {
+        showToast('이미 보관된 대화입니다.', 'warning');
+        return;
+      }
+
+      const newNote = {
+        id: 'chat-save-' + Date.now(),
+        type: detectedType,
+        title: title.length > 50 ? title.substring(0, 47) + '...' : title,
+        subtitle: 'AI 대화 보관',
+        meaning: 'AI 답변 보관',
+        explanation: aiResponse.content,
+        exampleEn: userPrompt ? userPrompt.content : '',
+        exampleKo: '학습자 질문 원문',
+        imageKeyword: detectedType === 'Vocabulary' ? 'meeting' : 'document',
+        timestamp: new Date().toLocaleString('ko-KR')
+      };
+
+      state.savedNotes.unshift(newNote);
+      localStorage.setItem('toeic_saved_notes', JSON.stringify(state.savedNotes));
+      
+      updateApiStatusUI();
+      showToast('📝 마이 오답노트에 대화 내용이 보관되었습니다!', 'success');
+    }
+
+    // ==================== 6. FEATURE 2: IMAGE EXPLAINER ====================
+    
+    // Quick tags searches
+    function quickImageSearch(word) {
+      document.getElementById('image-search-input').value = word;
+      handleImageSearch();
+    }
+
+    // Search query form submission
+    async function handleImageSearch(event) {
+      if (event) event.preventDefault();
+      const input = document.getElementById('image-search-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      if (state.imageLoading) return;
+
+      // Check API Key
+      if (!state.apiKey) {
+        toggleSettingsModal(true);
+        showToast('🔑 이미지 설명을 활성화하려면 API 키 등록이 필요합니다.', 'warning');
+        return;
+      }
+
+      setImageLoadingState(true);
+
+      try {
+        const payload = {
+          systemInstruction: {
+            parts: [{
+              text: `당신은 영어 단어/숙어/구문을 토익 학습자에게 알맞게 가르치는 어휘 전문가입니다. 입력받은 검색어에 대하여 '뜻과 쓰임새' 및 '최상급의 토익 지문 연계 실전 예시'를 명쾌하게 제공하고, 그 개념을 가장 강렬하게 대변하는 구체적 사물이나 상황의 영문 키워드(Unsplash/Flickr 검색용)를 제안해주세요.
+반드시 마크다운 코드 없이 아래 예시 구조의 원시 JSON 형식만을 출력해야 합니다.
+{
+  "word": "검색된 단어",
+  "partOfSpeech": "품사 (예: noun, verb, adjective, preposition 등)",
+  "meaning": "한글 의미 요약",
+  "explanation": "토익 출제 포인트 및 팁을 다루는 명쾌한 한국어 해설",
+  "exampleEn": "토익 시험 파트 5/6에 나올 법한 수준 높고 저작권 침해 없는 고품질의 영문 예문",
+  "exampleKo": "영문 예문의 정확한 한글 해석",
+  "imageKeyword": "Flickr/Unsplash 검색에 쓰일, 해당 어휘가 묘사하는 구체적인 사물/상황의 1-2단어 영문명 (예: precaution의 경우 'safety', delegate의 경우 'teamwork', mandate의 경우 'meeting', document의 경우 'paperwork')"
+}`
+            }]
+          },
+          contents: [
+            {
+              role: 'user',
+              parts: [{ text: `다음 어휘를 분석해주세요: ${text}` }]
+            }
+          ],
+          generationConfig: {
+            temperature: 0.1, // High logic, deterministic
+            responseMimeType: "application/json"
+          }
+        };
+
+        const jsonResponse = await callGeminiAPI(payload);
+        
+        // Sanitize JSON format just in case
+        let cleanJsonStr = jsonResponse.trim();
+        if (cleanJsonStr.startsWith('```')) {
+          cleanJsonStr = cleanJsonStr.replace(/^```(json)?\n/, '').replace(/\n```$/, '').trim();
+        }
+
+        const data = JSON.parse(cleanJsonStr);
+        state.imageResult = data;
+        
+        renderConceptCard(data);
+      } catch (err) {
+        showToast(`오류 발생: ${err.message}. 유효한 어휘를 검색해보세요.`, 'error');
+        setImageLoadingState(false);
+      }
+    }
+
+    // Render word Concept Card in UI
+    function renderConceptCard(cardData) {
+      const container = document.getElementById('image-card-container');
+      
+      // Determine premium image source matching keyword
+      const keyword = cardData.imageKeyword ? cardData.imageKeyword.toLowerCase().trim() : 'default';
+      let imgUrl = PRESET_IMAGES[keyword] || PRESET_IMAGES[cardData.word.toLowerCase()] || `https://loremflickr.com/600/400/${encodeURIComponent(keyword)}`;
+      
+      // Build dynamic card HTML
+      container.innerHTML = `
+        <div class="bg-white border border-slate-100 rounded-3xl overflow-hidden shadow-premium flex flex-col md:flex-row transition-all duration-300 hover:shadow-2xl">
+          <!-- Left: Image Section -->
+          <div class="w-full md:w-2/5 aspect-[4/3] md:aspect-auto relative bg-slate-900 overflow-hidden shrink-0 group">
+            <img id="card-img" src="${imgUrl}" alt="${cardData.word}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-out" onerror="handleImageLoadError(this, '${keyword}')" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent flex items-end p-4">
+              <span class="text-[10px] text-white/80 font-medium bg-black/40 backdrop-blur-sm px-2.5 py-1 rounded-full uppercase tracking-wider">Concept: ${escapeHtml(keyword)}</span>
+            </div>
+          </div>
+          
+          <!-- Right: Contents Section -->
+          <div class="flex-grow p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <!-- Word & POS Badge -->
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-baseline space-x-2">
+                  <h2 class="text-2xl sm:text-3xl font-extrabold font-heading text-slate-800 tracking-tight">${escapeHtml(cardData.word)}</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-brand-50 border border-brand-100 text-[10px] font-bold text-brand-600 font-mono uppercase tracking-wider">${escapeHtml(cardData.partOfSpeech)}</span>
+                </div>
+                <span class="text-xs font-bold text-slate-400 font-heading">AI 시각 분석</span>
+              </div>
+
+              <!-- Meaning -->
+              <div>
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">한글 의미</h4>
+                <p class="text-lg font-bold text-slate-800">${escapeHtml(cardData.meaning)}</p>
+              </div>
+
+              <!-- Explanation / Memorizing Tips -->
+              <div class="p-4 bg-slate-50 border border-slate-100 rounded-2xl">
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5 flex items-center gap-1">
+                  💡 토익 출제 포인트 & 출제 비법
+                </h4>
+                <p class="text-xs text-slate-600 leading-relaxed font-medium whitespace-pre-line">${escapeHtml(cardData.explanation)}</p>
+              </div>
+
+              <!-- High-quality Sample Sentence -->
+              <div class="space-y-2">
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">실전 대비 예문 (TOEIC형)</h4>
+                <div class="border-l-4 border-brand-500 pl-4 space-y-1.5">
+                  <p class="text-sm font-semibold text-slate-800 leading-relaxed tracking-wide">${highlightWordInSentence(cardData.exampleEn, cardData.word)}</p>
+                  <p class="text-xs text-slate-500 leading-relaxed">${escapeHtml(cardData.exampleKo)}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Save Action Button -->
+            <div class="pt-4 border-t border-slate-100 flex justify-end">
+              <button onclick="saveImageCardToNotes()" class="w-full sm:w-auto px-5 py-3 bg-brand-600 hover:bg-brand-700 text-white rounded-2xl font-bold text-xs shadow-md shadow-brand-500/10 hover:shadow-lg transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2">
+                <span>⭐ 오답노트에 저장하기</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Complete layout
+      setImageLoadingState(false);
+      
+      // Toggle result layers
+      document.getElementById('image-empty-state').classList.add('hidden');
+      document.getElementById('image-card-container').classList.remove('hidden');
+    }
+
+    // Handles image failure with alternative keyword querying
+    function handleImageLoadError(imgEl, originalKeyword) {
+      console.warn(`Failed loading image for: ${originalKeyword}. Falling back to default.`);
+      imgEl.onerror = null; // Prevent loops
+      imgEl.src = PRESET_IMAGES.default;
+    }
+
+    // Highlight search word inside example sentence
+    function highlightWordInSentence(sentence, word) {
+      if (!sentence || !word) return '';
+      
+      // Case-insensitive regex
+      try {
+        const regex = new RegExp(`\\b(${escapeRegExp(word)}[a-z]*)\\b`, 'gi');
+        return escapeHtml(sentence).replace(regex, '<span class="text-brand-600 bg-brand-50 font-bold px-1 py-0.5 rounded border border-brand-100/50">$1</span>');
+      } catch (e) {
+        // Fallback for compound words
+        return escapeHtml(sentence);
+      }
+    }
+
+    // Escape RegExp parameters
+    function escapeRegExp(string) {
+      return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Save dynamic image card in LocalStorage notes list
+    function saveImageCardToNotes() {
+      if (!state.imageResult) return;
+      
+      const card = state.imageResult;
+      
+      // Duplication Check
+      const isDuplicate = state.savedNotes.some(note => note.title === card.word && note.type === 'Vocabulary');
+      if (isDuplicate) {
+        showToast('이미 보관된 단어입니다.', 'warning');
+        return;
+      }
+
+      const newNote = {
+        id: 'image-save-' + Date.now(),
+        type: 'Vocabulary',
+        title: card.word,
+        subtitle: card.partOfSpeech,
+        meaning: card.meaning,
+        explanation: card.explanation,
+        exampleEn: card.exampleEn,
+        exampleKo: card.exampleKo,
+        imageKeyword: card.imageKeyword || 'default',
+        timestamp: new Date().toLocaleString('ko-KR')
+      };
+
+      state.savedNotes.unshift(newNote);
+      localStorage.setItem('toeic_saved_notes', JSON.stringify(state.savedNotes));
+      
+      updateApiStatusUI();
+      showToast('📚 어휘가 마이 오답노트에 추가되었습니다!', 'success');
+    }
+
+    // Image Tab Loading Controller
+    function setImageLoadingState(isLoading) {
+      state.imageLoading = isLoading;
+      const loader = document.getElementById('image-loader');
+      const searchBtn = document.getElementById('image-search-btn');
+      const emptyState = document.getElementById('image-empty-state');
+      const container = document.getElementById('image-card-container');
+      
+      if (isLoading) {
+        loader.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+        container.classList.add('hidden');
+        searchBtn.disabled = true;
+        searchBtn.classList.add('opacity-60', 'cursor-not-allowed');
+      } else {
+        loader.classList.add('hidden');
+        searchBtn.disabled = false;
+        searchBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+      }
+    }
+
+    // ==================== 7. FEATURE 3: MY INCORRECT NOTES ====================
+    
+    // Switch between filter categories (all, vocabulary, grammar, question)
+    function setNotesFilter(category) {
+      state.notesFilter = category;
+      
+      // Update UI button active style
+      document.querySelectorAll('.notes-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-brand-600', 'text-white', 'hover:bg-brand-700');
+        btn.classList.add('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+      });
+
+      const activeBtn = document.getElementById(`filter-btn-${category}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+        activeBtn.classList.add('bg-brand-600', 'text-white', 'hover:bg-brand-700');
+      }
+
+      renderNotesGrid();
+    }
+
+    // Search bar filtering
+    function handleNotesSearch(event) {
+      state.notesSearchQuery = event.target.value.toLowerCase().trim();
+      renderNotesGrid();
+    }
+
+    // Render saved cards to grid
+    function renderNotesGrid() {
+      const grid = document.getElementById('notes-grid');
+      const emptyState = document.getElementById('notes-empty-state');
+      
+      // Clear previous list
+      grid.innerHTML = '';
+
+      // Filter list
+      let filtered = state.savedNotes;
+      
+      // 1. Filter by category tab
+      if (state.notesFilter !== 'all') {
+        filtered = filtered.filter(note => note.type === state.notesFilter);
+      }
+
+      // 2. Filter by search query
+      if (state.notesSearchQuery) {
+        filtered = filtered.filter(note => 
+          note.title.toLowerCase().includes(state.notesSearchQuery) ||
+          note.meaning.toLowerCase().includes(state.notesSearchQuery) ||
+          note.explanation.toLowerCase().includes(state.notesSearchQuery)
+        );
+      }
+
+      // Handle Empty Layouts
+      if (filtered.length === 0) {
+        grid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        if (state.notesSearchQuery) {
+          emptyState.querySelector('h4').innerText = "일치하는 노트를 찾지 못했습니다";
+          emptyState.querySelector('p').innerText = "다른 키워드로 검색해보시거나 다른 카테고리를 설정해보세요.";
+        } else {
+          emptyState.querySelector('h4').innerText = "저장된 오답노트가 없습니다";
+          emptyState.querySelector('p').innerText = "AI 선생님과의 대화 중 기억하고 싶은 내용이나 시각화된 단어 카드의 '오답노트에 저장' 버튼을 누르면 이곳에 안전하게 누적됩니다.";
+        }
+        return;
+      }
+
+      // Show grid and hide empty warning
+      grid.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+
+      // Populate Cards
+      filtered.forEach(note => {
+        const card = document.createElement('div');
+        card.className = "bg-white border border-slate-100 rounded-3xl overflow-hidden shadow-glass hover:shadow-premium flex flex-col justify-between transition-all duration-300 hover:scale-[1.01] animate-fade-in-up";
+        
+        let typeBadgeColor = 'bg-brand-50 text-brand-600 border-brand-100';
+        let typeIcon = '📚';
+        
+        if (note.type === 'Grammar') {
+          typeBadgeColor = 'bg-indigo-50 text-indigo-600 border-indigo-100';
+          typeIcon = '📐';
+        } else if (note.type === 'Question') {
+          typeBadgeColor = 'bg-amber-50 text-amber-700 border-amber-200';
+          typeIcon = '📝';
+        }
+
+        // Curate relevant preset or fallback dynamic image
+        const keyword = note.imageKeyword ? note.imageKeyword.toLowerCase().trim() : 'default';
+        const imgUrl = PRESET_IMAGES[keyword] || PRESET_IMAGES[note.title.toLowerCase()] || `https://loremflickr.com/600/400/${encodeURIComponent(keyword)}`;
+
+        card.innerHTML = `
+          <!-- Card Body -->
+          <div class="p-6 space-y-4">
+            <!-- Header status row -->
+            <div class="flex items-center justify-between gap-3">
+              <span class="px-2.5 py-0.5 rounded-full ${typeBadgeColor} border text-[10px] font-bold tracking-wider flex items-center gap-1">
+                <span>${typeIcon}</span>
+                <span>${escapeHtml(note.type === 'Vocabulary' ? '어휘' : note.type === 'Grammar' ? '문법' : '연습문제')}</span>
+              </span>
+              <span class="text-[10px] text-slate-400 font-medium">${escapeHtml(note.timestamp)}</span>
+            </div>
+
+            <!-- Title & Subtitle -->
+            <div class="space-y-1">
+              <h3 class="text-xl font-extrabold font-heading text-slate-800 tracking-tight whitespace-pre-wrap">${escapeHtml(note.title)}</h3>
+              ${note.subtitle ? `<p class="text-xs font-mono font-bold text-slate-400 uppercase tracking-wide">${escapeHtml(note.subtitle)}</p>` : ''}
+            </div>
+
+            <!-- Meaning -->
+            <div>
+              <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">핵심 뜻 / 공식</h4>
+              <p class="text-sm font-bold text-slate-800 leading-snug">${escapeHtml(note.meaning)}</p>
+            </div>
+
+            <!-- Explanation / Markdown Support if Chat Backup -->
+            <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4">
+              <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 flex items-center gap-1">
+                <span>💡</span><span>설명 및 풀이 팁</span>
+              </h4>
+              <div class="text-xs text-slate-600 leading-relaxed whitespace-pre-wrap custom-scrollbar max-h-48 overflow-y-auto font-medium">
+                ${note.subtitle === 'AI 대화 보관' ? formatMarkdown(note.explanation) : escapeHtml(note.explanation)}
+              </div>
+            </div>
+
+            <!-- English / Korean Examples -->
+            ${note.exampleEn ? `
+              <div class="border-l-3 border-brand-500 pl-3.5 space-y-1">
+                <h4 class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">실전 예제</h4>
+                <p class="text-xs font-semibold text-slate-800 leading-relaxed">${note.type === 'Vocabulary' ? highlightWordInSentence(note.exampleEn, note.title) : escapeHtml(note.exampleEn)}</p>
+                <p class="text-[11px] text-slate-500 leading-relaxed">${escapeHtml(note.exampleKo)}</p>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Card Footer (Actions) -->
+          <div class="px-6 py-4 bg-slate-50 border-t border-slate-100/60 flex items-center justify-between mt-auto">
+            <!-- Small context photo trigger if vocab -->
+            <div class="flex items-center space-x-2">
+              <img src="${imgUrl}" alt="note thumbnail" class="w-6 h-6 rounded-md object-cover border border-slate-200/50 bg-slate-100" onerror="this.src=PRESET_IMAGES.default" />
+              <span class="text-[10px] font-mono text-slate-400">key: ${escapeHtml(keyword)}</span>
+            </div>
+            <button onclick="deleteNote('${note.id}')" class="p-2 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-xl transition-all duration-200" title="노트 삭제">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+        `;
+        
+        grid.appendChild(card);
+      });
+    }
+
+    // Delete single card from list
+    function deleteNote(id) {
+      if (confirm('이 오답노트를 영구 삭제하시겠습니까?')) {
+        const itemToDelete = state.savedNotes.find(n => n.id === id);
+        
+        state.savedNotes = state.savedNotes.filter(n => n.id !== id);
+        localStorage.setItem('toeic_saved_notes', JSON.stringify(state.savedNotes));
+        
+        updateApiStatusUI();
+        renderNotesGrid();
+        
+        const label = itemToDelete ? `"${itemToDelete.title}"` : '선택한 오답노트가';
+        showToast(`🗑️ ${label} 삭제되었습니다.`, 'warning');
+      }
+    }
+
+    // Clear whole list
+    function clearAllNotes() {
+      if (state.savedNotes.length === 0) {
+        showToast('삭제할 오답노트가 없습니다.', 'warning');
+        return;
+      }
+      
+      if (confirm('오답노트에 저장된 모든 데이터를 비우시겠습니까? 이 작업은 취소할 수 없습니다.')) {
+        state.savedNotes = [];
+        localStorage.setItem('toeic_saved_notes', JSON.stringify([]));
+        
+        updateApiStatusUI();
+        renderNotesGrid();
+        showToast('🗑️ 오답노트의 모든 기록이 비워졌습니다.', 'warning');
+      }
+    }
+
+    // ==================== 8. MARKDOWN & ESCAPING PARSERS ====================
+    
+    // Clean Regex-based Markdown converter
+    function formatMarkdown(text) {
+      if (!text) return '';
+      
+      // Escape HTML to prevent XSS
+      let html = text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      
+      // Blockquotes
+      html = html.replace(/^&gt;\s+(.*)$/gmi, '<blockquote class="border-l-4 border-brand-500 pl-4 py-1 my-2 bg-slate-100/50 rounded-r text-slate-600 italic">$1</blockquote>');
+      
+      // Code blocks (fenced with ```)
+      html = html.replace(/```(?:[a-zA-Z0-9]+)?\n([\s\S]*?)\n```/g, function(match, code) {
+        return `<pre class="bg-slate-900 text-slate-100 rounded-2xl p-4 my-3.5 overflow-x-auto text-[11px] font-mono border border-slate-800 shadow-sm leading-relaxed"><code class="block whitespace-pre">${code}</code></pre>`;
+      });
+      
+      // Inline code `code`
+      html = html.replace(/`([^`]+)`/g, '<code class="bg-slate-100 text-brand-600 font-mono text-[11px] px-1.5 py-0.5 rounded border border-slate-200">$1</code>');
+      
+      // Headings
+      html = html.replace(/^### (.*)$/gmi, '<h4 class="text-sm font-bold text-slate-800 mt-4 mb-1.5 font-heading flex items-center gap-1">📌 $1</h4>');
+      html = html.replace(/^## (.*)$/gmi, '<h3 class="text-base font-bold text-brand-700 mt-5 mb-2 pb-1 border-b border-slate-200/50 font-heading">$1</h3>');
+      html = html.replace(/^# (.*)$/gmi, '<h2 class="text-lg font-extrabold text-slate-900 mt-6 mb-3 font-heading">$1</h2>');
+      
+      // Bold **text**
+      html = html.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold text-slate-900 bg-brand-50/50 px-1 py-0.2 rounded border border-brand-100/20">$1</strong>');
+      
+      // Bullet lists
+      let lines = html.split('\n');
+      let inList = false;
+      for (let i = 0; i < lines.length; i++) {
+        let line = lines[i].trim();
+        if (line.startsWith('- ') || line.startsWith('* ')) {
+          let content = line.substring(2);
+          if (!inList) {
+            lines[i] = '<ul class="list-disc pl-5 my-2.5 space-y-1.5 text-slate-600">\n<li>' + content + '</li>';
+            inList = true;
+          } else {
+            lines[i] = '<li>' + content + '</li>';
+          }
+        } else {
+          if (inList) {
+            lines[i - 1] = lines[i - 1] + '\n</ul>';
+            inList = false;
+          }
+        }
+      }
+      if (inList) {
+        lines[lines.length - 1] = lines[lines.length - 1] + '\n</ul>';
+      }
+      html = lines.join('\n');
+      
+      // Highlight bracketed key words commonly returned by AI
+      html = html.replace(/\[([^\]]+)\]/g, '<span class="text-indigo-600 bg-indigo-50 font-bold px-1 rounded border border-indigo-100/40">$1</span>');
+
+      // Line breaks
+      html = html.replace(/\n/g, '<br>');
+      
+      // Clean up excessive double spacing around elements
+      html = html.replace(/<\/ul><br>/g, '</ul>');
+      html = html.replace(/<br><ul/g, '<ul');
+      html = html.replace(/<\/h2><br>/g, '</h2>');
+      html = html.replace(/<\/h3><br>/g, '</h3>');
+      html = html.replace(/<\/h4><br>/g, '</h4>');
+      html = html.replace(/<\/pre><br>/g, '</pre>');
+      html = html.replace(/<\/blockquote><br>/g, '</blockquote>');
+      
+      return html;
+    }
+
+    // HTML escape utility
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
